@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SecurityCenter</title>
+  <!-- Credit: lautandigital.id -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="db-body">
+
+  <!-- ===================================================
+       SIDEBAR
+  =================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__head">
+      <a href="index.html" class="sidebar__brand">
+        <span class="brand-icon">&#9654;</span>
+        <span class="brand-name">Security<strong>Center</strong></span>
+      </a>
+      <button class="sidebar__close" id="sidebarClose" aria-label="Close sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar__org">
+      <div class="org-avatar">PT</div>
+      <div class="org-info">
+        <span class="org-name">PT Maju Digital</span>
+        <span class="org-plan">Professional Plan</span>
+      </div>
+      <button class="org-chevron" aria-label="Switch org">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar__nav">
+      <span class="nav-group-label">Utama</span>
+      <a href="dashboard.html" class="nav-item nav-item--active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="threats.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Ancaman
+        <span class="nav-badge nav-badge--danger">47</span>
+      </a>
+      <a href="vulnerabilities.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Kerentanan
+        <span class="nav-badge nav-badge--warning">12</span>
+      </a>
+      <a href="incidents.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Insiden
+      </a>
+      <a href="assets-page.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Aset
+      </a>
+
+      <span class="nav-group-label">Analitik</span>
+      <a href="siem.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        SIEM Logs
+      </a>
+      <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Laporan
+      </a>
+      <a href="compliance.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Kepatuhan
+      </a>
+
+      <span class="nav-group-label">Akun</span>
+      <a href="iam.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+        Identitas & Akses
+      </a>
+      <a href="settings.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Pengaturan
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="threat-level">
+        <div class="threat-level__header">
+          <span>Tingkat Ancaman</span>
+          <span class="threat-level__badge threat-level__badge--medium">SEDANG</span>
+        </div>
+        <div class="threat-level__bar">
+          <div class="threat-level__fill" style="width:58%"></div>
+        </div>
+        <span class="threat-level__note">58 / 100 — Perbarui kebijakan firewall</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================
+       MAIN WRAPPER
+  =================================================== -->
+  <div class="db-wrapper" id="dbWrapper">
+
+    <!-- TOPBAR -->
+    <header class="db-topbar">
+      <div class="db-topbar__left">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="db-breadcrumb">
+          <span>Dashboard</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="db-breadcrumb__current" id="breadcrumbCurrent">Overview</span>
+        </div>
+      </div>
+
+      <div class="db-topbar__center">
+        <div class="db-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" placeholder="Cari ancaman, aset, atau log..." id="dbSearch" />
+          <kbd>⌘K</kbd>
+        </div>
+      </div>
+
+      <div class="db-topbar__right">
+        <div class="db-time" id="dbTime"></div>
+
+        <button class="topbar-btn" id="refreshBtn" title="Refresh data" aria-label="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        </button>
+
+        <div class="topbar-notif" id="notifBtn">
+          <button class="topbar-btn" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-header">
+              <span>Notifikasi</span>
+              <button class="notif-markall">Tandai semua dibaca</button>
+            </div>
+            <div class="notif-list">
+              <div class="notif-item notif-item--unread">
+                <div class="notif-item__icon notif-item__icon--danger">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                </div>
+                <div class="notif-item__body">
+                  <p>Brute force terdeteksi di SSH</p>
+                  <span>2 menit lalu</span>
+                </div>
+              </div>
+              <div class="notif-item notif-item--unread">
+                <div class="notif-item__icon notif-item__icon--warning">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
+                </div>
+                <div class="notif-item__body">
+                  <p>Kerentanan baru CVE-2025-4821</p>
+                  <span>15 menit lalu</span>
+                </div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-item__icon notif-item__icon--success">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="notif-item__body">
+                  <p>Scan kerentanan selesai — 0 kritis</p>
+                  <span>1 jam lalu</span>
+                </div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-item__icon notif-item__icon--info">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+                </div>
+                <div class="notif-item__body">
+                  <p>Laporan ISO 27001 siap diunduh</p>
+                  <span>3 jam lalu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-user" id="userMenuBtn">
+          <div class="user-avatar">AR</div>
+          <div class="user-info">
+            <span class="user-name">Andi Rizky</span>
+            <span class="user-role">Security Admin</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="#">Profil Saya</a>
+            <a href="#">Pengaturan Akun</a>
+            <a href="#">Billing</a>
+            <hr />
+            <a href="index.html">Kembali ke Landing</a>
+            <a href="#" class="logout">Keluar</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="db-main">
+
+      <!-- PAGE HEADER -->
+      <div class="db-page-header">
+        <div>
+          <h1 class="db-page-title">Security Overview</h1>
+          <p class="db-page-subtitle">Pembaruan terakhir: <span id="lastUpdate">—</span></p>
+        </div>
+        <div class="db-page-actions">
+          <div class="date-range-picker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <select id="dateRange">
+              <option value="7">7 Hari Terakhir</option>
+              <option value="30" selected>30 Hari Terakhir</option>
+              <option value="90">90 Hari Terakhir</option>
+            </select>
+          </div>
+          <button class="btn btn--outline btn--sm" id="exportBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export PDF
+          </button>
+          <button class="btn btn--primary btn--sm" id="scanNowBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Scan Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- ── KPI CARDS ── -->
+      <section class="db-kpi-grid">
+
+        <div class="kpi-card kpi-card--danger">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Total Ancaman</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="1284">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +12.4%
+            </span>
+            <span>vs bulan lalu</span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkThreat"></canvas>
+        </div>
+
+        <div class="kpi-card kpi-card--success">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Diblokir</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="1241">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              96.7% block rate
+            </span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkBlocked"></canvas>
+        </div>
+
+        <div class="kpi-card kpi-card--warning">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Open Vulnerability</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="12">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              -3 dari kemarin
+            </span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkVuln"></canvas>
+        </div>
+
+        <div class="kpi-card kpi-card--info">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Compliance Score</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="94" data-suffix="%">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +2% bulan ini
+            </span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkCompliance"></canvas>
+        </div>
+
+        <div class="kpi-card kpi-card--neutral">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Aset Terpantau</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="25">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--neutral">
+              25 / 25 aktif
+            </span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkAsset"></canvas>
+        </div>
+
+        <div class="kpi-card kpi-card--purple">
+          <div class="kpi-card__header">
+            <span class="kpi-card__label">Insiden Aktif</span>
+            <div class="kpi-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" data-count="3">0</div>
+          <div class="kpi-card__footer">
+            <span class="kpi-trend kpi-trend--down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              1 eskalasi
+            </span>
+          </div>
+          <canvas class="kpi-sparkline" id="sparkIncident"></canvas>
+        </div>
+
+      </section>
+
+      <!-- ── ROW 1: CHART + BREAKDOWN ── -->
+      <section class="db-row">
+
+        <!-- Threat Activity Chart -->
+        <div class="db-card db-card--wide">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Aktivitas Ancaman</h3>
+              <p class="db-card__subtitle">Distribusi ancaman 30 hari terakhir</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot legend-dot--danger"></span> Ancaman
+              <span class="legend-dot legend-dot--success" style="margin-left:12px"></span> Diblokir
+            </div>
+            <div class="chart-tabs">
+              <button class="chart-tab chart-tab--active" data-range="7">7H</button>
+              <button class="chart-tab" data-range="14">14H</button>
+              <button class="chart-tab" data-range="30">30H</button>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="threatChart" height="260"></canvas>
+          </div>
+        </div>
+
+        <!-- Attack Type Donut -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Tipe Serangan</h3>
+              <p class="db-card__subtitle">30 hari terakhir</p>
+            </div>
+          </div>
+          <div class="donut-wrapper">
+            <canvas id="attackTypeChart" width="180" height="180"></canvas>
+            <div class="donut-center">
+              <span class="donut-center__value">1.284</span>
+              <span class="donut-center__label">Total</span>
+            </div>
+          </div>
+          <ul class="donut-legend" id="attackLegend"></ul>
+        </div>
+
+      </section>
+
+      <!-- ── ROW 2: ALERTS TABLE + INCIDENTS ── -->
+      <section class="db-row">
+
+        <!-- Recent Alerts -->
+        <div class="db-card db-card--wide">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Alert Terbaru</h3>
+              <p class="db-card__subtitle">Insiden keamanan yang membutuhkan perhatian</p>
+            </div>
+            <div class="table-controls">
+              <div class="table-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" placeholder="Filter alert..." id="alertFilter" />
+              </div>
+              <button class="btn btn--ghost btn--sm">Lihat Semua</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="db-table" id="alertTable">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Tipe Serangan</th>
+                  <th>Sumber / Target</th>
+                  <th>Waktu</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="alertTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span class="table-pagination__info" id="paginationInfo"></span>
+            <div class="table-pagination__controls">
+              <button class="pg-btn" id="pgPrev" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span id="pgNumbers"></span>
+              <button class="pg-btn" id="pgNext">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Incidents -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Insiden Aktif</h3>
+              <p class="db-card__subtitle">Membutuhkan tindakan</p>
+            </div>
+            <span class="badge-count">3</span>
+          </div>
+          <div class="incident-list">
+
+            <div class="incident-item incident-item--critical">
+              <div class="incident-item__head">
+                <span class="severity-badge severity-badge--critical">KRITIS</span>
+                <span class="incident-item__time">18 mnt lalu</span>
+              </div>
+              <h4 class="incident-item__title">Brute Force SSH — Server Produksi</h4>
+              <p class="incident-item__desc">470 percobaan login gagal dalam 10 menit dari IP 185.234.xx.xx (Russia)</p>
+              <div class="incident-item__footer">
+                <div class="incident-item__assign">
+                  <div class="avatar-xs">AK</div>
+                  <span>Andi K.</span>
+                </div>
+                <div class="incident-item__actions">
+                  <button class="act-btn act-btn--danger">Isolasi</button>
+                  <button class="act-btn act-btn--ghost">Detail</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="incident-item incident-item--high">
+              <div class="incident-item__head">
+                <span class="severity-badge severity-badge--high">TINGGI</span>
+                <span class="incident-item__time">1 jam lalu</span>
+              </div>
+              <h4 class="incident-item__title">SQL Injection — API Endpoint</h4>
+              <p class="incident-item__desc">Payload terdeteksi pada /api/v2/users?id= — data sensitif mungkin terekspos</p>
+              <div class="incident-item__footer">
+                <div class="incident-item__assign">
+                  <div class="avatar-xs">RP</div>
+                  <span>Rizky P.</span>
+                </div>
+                <div class="incident-item__actions">
+                  <button class="act-btn act-btn--warning">Blokir IP</button>
+                  <button class="act-btn act-btn--ghost">Detail</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="incident-item incident-item--medium">
+              <div class="incident-item__head">
+                <span class="severity-badge severity-badge--medium">SEDANG</span>
+                <span class="incident-item__time">3 jam lalu</span>
+              </div>
+              <h4 class="incident-item__title">Akses Tidak Wajar — Tokyo, JP</h4>
+              <p class="incident-item__desc">admin@company.id login dari lokasi baru yang tidak dikenali</p>
+              <div class="incident-item__footer">
+                <div class="incident-item__assign">
+                  <div class="avatar-xs">SR</div>
+                  <span>Siti R.</span>
+                </div>
+                <div class="incident-item__actions">
+                  <button class="act-btn act-btn--ghost">Verifikasi</button>
+                  <button class="act-btn act-btn--ghost">Detail</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── ROW 3: VULNERABILITY + TOP ASSETS + GEO ── -->
+      <section class="db-row db-row--3col">
+
+        <!-- Vulnerability Severity -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Kerentanan</h3>
+              <p class="db-card__subtitle">Berdasarkan severity</p>
+            </div>
+            <button class="btn btn--primary btn--sm">Scan</button>
+          </div>
+          <div class="vuln-list" id="vulnList"></div>
+          <div class="vuln-progress-bar">
+            <div class="vuln-progress-fill vuln-progress--critical" style="width:16.7%"></div>
+            <div class="vuln-progress-fill vuln-progress--high"     style="width:25%"></div>
+            <div class="vuln-progress-fill vuln-progress--medium"   style="width:33.3%"></div>
+            <div class="vuln-progress-fill vuln-progress--low"      style="width:25%"></div>
+          </div>
+          <p class="vuln-total">12 kerentanan terbuka dari scan terakhir <strong>22 Jun 2025</strong></p>
+        </div>
+
+        <!-- Top Attacked Assets -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Aset Paling Diserang</h3>
+              <p class="db-card__subtitle">Top 5 target bulan ini</p>
+            </div>
+          </div>
+          <div class="asset-list" id="assetList"></div>
+        </div>
+
+        <!-- Compliance Breakdown -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Status Kepatuhan</h3>
+              <p class="db-card__subtitle">Framework aktif</p>
+            </div>
+            <button class="btn btn--ghost btn--sm">Laporan</button>
+          </div>
+          <div class="compliance-list" id="complianceList"></div>
+        </div>
+
+      </section>
+
+      <!-- ── ROW 4: ACTIVITY LOG + QUICK ACTIONS ── -->
+      <section class="db-row">
+
+        <!-- Activity Log -->
+        <div class="db-card db-card--wide">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Log Aktivitas</h3>
+              <p class="db-card__subtitle">Riwayat event keamanan real-time</p>
+            </div>
+            <div class="log-filter">
+              <button class="log-filter-btn log-filter-btn--active" data-type="all">Semua</button>
+              <button class="log-filter-btn" data-type="auth">Auth</button>
+              <button class="log-filter-btn" data-type="network">Network</button>
+              <button class="log-filter-btn" data-type="system">System</button>
+            </div>
+          </div>
+          <div class="log-stream" id="logStream"></div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="db-card">
+          <div class="db-card__header">
+            <div>
+              <h3 class="db-card__title">Aksi Cepat</h3>
+              <p class="db-card__subtitle">Tindakan keamanan umum</p>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button class="qa-btn qa-btn--danger" id="qa-block">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span>Blokir IP</span>
+            </button>
+            <button class="qa-btn qa-btn--warning" id="qa-scan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span>Jalankan Scan</span>
+            </button>
+            <button class="qa-btn" id="qa-report">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Generate Laporan</span>
+            </button>
+            <button class="qa-btn" id="qa-backup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              <span>Backup Konfigurasi</span>
+            </button>
+            <button class="qa-btn" id="qa-2fa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <span>Enforce MFA</span>
+            </button>
+            <button class="qa-btn" id="qa-whitelist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+              <span>Kelola Whitelist</span>
+            </button>
+          </div>
+
+          <div class="system-health">
+            <h4 class="system-health__title">Status Sistem</h4>
+            <div class="health-item">
+              <span>Firewall</span>
+              <div class="health-bar"><div class="health-fill health-fill--good" style="width:100%"></div></div>
+              <span class="health-status health-status--good">Aktif</span>
+            </div>
+            <div class="health-item">
+              <span>IDS / IPS</span>
+              <div class="health-bar"><div class="health-fill health-fill--good" style="width:100%"></div></div>
+              <span class="health-status health-status--good">Aktif</span>
+            </div>
+            <div class="health-item">
+              <span>VPN Tunnel</span>
+              <div class="health-bar"><div class="health-fill health-fill--warn" style="width:72%"></div></div>
+              <span class="health-status health-status--warn">Degraded</span>
+            </div>
+            <div class="health-item">
+              <span>Backup Agent</span>
+              <div class="health-bar"><div class="health-fill health-fill--good" style="width:100%"></div></div>
+              <span class="health-status health-status--good">Aktif</span>
+            </div>
+            <div class="health-item">
+              <span>Log Collector</span>
+              <div class="health-bar"><div class="health-fill health-fill--good" style="width:98%"></div></div>
+              <span class="health-status health-status--good">98%</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="db-footer">
+      <span>SecurityCenter &copy; 2025</span>
+      <span>Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></span>
+      <span class="db-footer__status">
+        <span class="status-dot status-dot--live"></span>
+        Semua sistem beroperasi normal
+      </span>
+    </footer>
+
+  </div><!-- /db-wrapper -->
+
+  <!-- ===== MODAL: BLOCK IP ===== -->
+  <div class="modal-overlay" id="modalBlockIP">
+    <div class="modal">
+      <div class="modal__header">
+        <h3>Blokir IP Address</h3>
+        <button class="modal__close" data-modal="modalBlockIP">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <label class="form-label">IP Address</label>
+        <input type="text" class="form-input" placeholder="Contoh: 185.234.218.100" id="blockIpInput" />
+        <label class="form-label" style="margin-top:16px">Alasan Pemblokiran</label>
+        <select class="form-input" id="blockReason">
+          <option>Brute Force</option>
+          <option>SQL Injection</option>
+          <option>Port Scanning</option>
+          <option>DDoS</option>
+          <option>Suspicious Activity</option>
+        </select>
+        <label class="form-label" style="margin-top:16px">Durasi</label>
+        <select class="form-input" id="blockDuration">
+          <option>1 Jam</option>
+          <option>24 Jam</option>
+          <option>7 Hari</option>
+          <option>Permanen</option>
+        </select>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" data-modal="modalBlockIP">Batal</button>
+        <button class="btn btn--primary" id="confirmBlock">Blokir Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SCAN PROGRESS OVERLAY -->
+  <div class="scan-overlay" id="scanOverlay">
+    <div class="scan-modal">
+      <div class="scan-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3>Menjalankan Vulnerability Scan...</h3>
+      <div class="scan-progress-bar">
+        <div class="scan-progress-fill" id="scanProgressFill"></div>
+      </div>
+      <p class="scan-status" id="scanStatusText">Menginisialisasi scanner...</p>
+      <button class="btn btn--ghost btn--sm" id="cancelScan">Batalkan</button>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

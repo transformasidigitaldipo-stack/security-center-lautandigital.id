@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ancaman — SecurityCenter</title><!-- Credit: lautandigital.id -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="db-body">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__head">
+    <a href="index.html" class="sidebar__brand"><span class="brand-icon">&#9654;</span><span class="brand-name">Security<strong>Center</strong></span></a>
+    <button class="sidebar__close" id="sidebarClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="sidebar__org">
+    <div class="org-avatar">PT</div>
+    <div class="org-info"><span class="org-name">PT Maju Digital</span><span class="org-plan">Professional Plan</span></div>
+    <button class="org-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <nav class="sidebar__nav">
+    <span class="nav-group-label">Utama</span>
+    <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+    <a href="threats.html" class="nav-item nav-item--active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ancaman<span class="nav-badge nav-badge--danger">47</span></a>
+    <a href="vulnerabilities.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Kerentanan<span class="nav-badge nav-badge--warning">12</span></a>
+    <a href="incidents.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Insiden</a>
+    <a href="assets-page.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Aset</a>
+    <span class="nav-group-label">Analitik</span>
+    <a href="siem.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>SIEM Logs</a>
+    <a href="reports.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Laporan</a>
+    <a href="compliance.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Kepatuhan</a>
+    <span class="nav-group-label">Akun</span>
+    <a href="iam.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>Identitas & Akses</a>
+    <a href="settings.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Pengaturan</a>
+  </nav>
+  <div class="sidebar__footer">
+    <div class="threat-level">
+      <div class="threat-level__header"><span>Tingkat Ancaman</span><span class="threat-level__badge threat-level__badge--medium">SEDANG</span></div>
+      <div class="threat-level__bar"><div class="threat-level__fill" style="width:58%"></div></div>
+      <span class="threat-level__note">58 / 100 — Perbarui kebijakan firewall</span>
+    </div>
+  </div>
+</aside>
+
+<div class="db-wrapper" id="dbWrapper">
+  <!-- TOPBAR -->
+  <header class="db-topbar">
+    <div class="db-topbar__left">
+      <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="db-breadcrumb"><span>Dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span class="db-breadcrumb__current">Ancaman</span></div>
+    </div>
+    <div class="db-topbar__center"><div class="db-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari ancaman, IP, tipe..." id="dbSearch" /><kbd>⌘K</kbd></div></div>
+    <div class="db-topbar__right">
+      <div class="db-time" id="dbTime"></div>
+      <button class="topbar-btn" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+      <div class="topbar-notif" id="notifBtn"><button class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>Notifikasi</span><button class="notif-markall">Tandai semua dibaca</button></div><div class="notif-list"><div class="notif-item notif-item--unread"><div class="notif-item__icon notif-item__icon--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="notif-item__body"><p>Brute force terdeteksi di SSH</p><span>2 menit lalu</span></div></div></div></div>
+      </div>
+      <div class="topbar-user" id="userMenuBtn"><div class="user-avatar">AR</div><div class="user-info"><span class="user-name">Andi Rizky</span><span class="user-role">Security Admin</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        <div class="user-dropdown" id="userDropdown"><a href="#">Profil Saya</a><a href="#">Pengaturan Akun</a><hr /><a href="index.html">Kembali ke Landing</a><a href="#" class="logout">Keluar</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="db-main">
+    <div class="db-page-header">
+      <div><h1 class="db-page-title">Ancaman Aktif</h1><p class="db-page-subtitle">Pembaruan terakhir: <span id="lastUpdate">—</span></p></div>
+      <div class="db-page-actions">
+        <button class="btn btn--outline btn--sm" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
+        <button class="btn btn--primary btn--sm" id="blockIpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Blokir IP</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="pg-stats">
+      <div class="pg-stat-card"><div class="pg-stat-card__icon pg-stat-card__icon--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="pg-stat-card__body"><div class="pg-stat-card__value" data-count="47">0</div><div class="pg-stat-card__label">Ancaman Hari Ini</div></div><div class="pg-stat-card__trend pg-stat-card__trend--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+12%</div></div>
+      <div class="pg-stat-card"><div class="pg-stat-card__icon pg-stat-card__icon--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="pg-stat-card__body"><div class="pg-stat-card__value" data-count="45">0</div><div class="pg-stat-card__label">Diblokir Otomatis</div></div><div class="pg-stat-card__trend pg-stat-card__trend--ok">95.7%</div></div>
+      <div class="pg-stat-card"><div class="pg-stat-card__icon pg-stat-card__icon--warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg></div><div class="pg-stat-card__body"><div class="pg-stat-card__value" data-count="2">0</div><div class="pg-stat-card__label">Perlu Tindakan Manual</div></div><div class="pg-stat-card__trend pg-stat-card__trend--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+2</div></div>
+      <div class="pg-stat-card"><div class="pg-stat-card__icon pg-stat-card__icon--info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div class="pg-stat-card__body"><div class="pg-stat-card__value" data-count="18">0</div><div class="pg-stat-card__label">Negara Asal Serangan</div></div><div class="pg-stat-card__trend pg-stat-card__trend--up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+3</div></div>
+    </div>
+
+    <!-- MAP + TOP COUNTRIES -->
+    <div class="pg-row">
+      <div class="pg-card">
+        <div class="pg-card__header"><div><div class="pg-card__title">Peta Asal Serangan</div><div class="pg-card__sub">Real-time threat origin map</div></div><div class="badge-row"><span class="badge-tag badge-tag--active" data-filter="all">Semua</span><span class="badge-tag" data-filter="brute">Brute Force</span><span class="badge-tag" data-filter="sqli">SQLi</span><span class="badge-tag" data-filter="ddos">DDoS</span></div></div>
+        <div class="pg-card__body">
+          <div class="threat-map-wrap">
+            <canvas id="threatMapCanvas" width="700" height="300"></canvas>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:0.75rem;color:var(--color-text-muted)">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block"></span>Kritis</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;display:inline-block"></span>Tinggi</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#3b82f6;display:inline-block"></span>Sedang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-card">
+        <div class="pg-card__header"><div><div class="pg-card__title">Top Negara Penyerang</div><div class="pg-card__sub">Bulan ini</div></div></div>
+        <div class="pg-card__body" id="topCountriesList"></div>
+      </div>
+    </div>
+
+    <!-- THREATS TABLE -->
+    <div class="pg-table-card">
+      <div class="pg-table-header">
+        <div><div class="pg-table-header__title">Semua Ancaman</div><div class="pg-table-header__sub" id="threatCount"></div></div>
+        <div class="pg-search-bar">
+          <div class="pg-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari IP, tipe serangan..." id="threatSearch" /></div>
+          <div class="pg-filter-select"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><select id="severityFilter"><option value="">Semua Severity</option><option value="critical">Kritis</option><option value="high">Tinggi</option><option value="medium">Sedang</option><option value="low">Rendah</option></select></div>
+          <div class="pg-filter-select"><select id="statusFilter"><option value="">Semua Status</option><option value="active">Aktif</option><option value="blocked">Diblokir</option><option value="review">Review</option></select></div>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="db-table">
+          <thead><tr><th><input type="checkbox" id="checkAll" /></th><th>Severity</th><th>Tipe Serangan</th><th>IP Sumber</th><th>Target</th><th>Negara</th><th>Waktu</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="threatTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-pagination"><span class="table-pagination__info" id="threatPgInfo"></span><div class="table-pagination__controls"><button class="pg-btn" id="tPgPrev" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button><span id="tPgNumbers"></span><button class="pg-btn" id="tPgNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
+    </div>
+
+    <!-- BLOCKED IPS -->
+    <div class="pg-row">
+      <div class="pg-table-card">
+        <div class="pg-table-header"><div><div class="pg-table-header__title">IP yang Diblokir</div><div class="pg-table-header__sub">Daftar IP yang telah diblokir secara manual atau otomatis</div></div><button class="btn btn--primary btn--sm" id="addBlockBtn">+ Tambah Blokir</button></div>
+        <div class="table-wrapper">
+          <table class="db-table"><thead><tr><th>IP Address</th><th>Alasan</th><th>Sumber</th><th>Diblokir Sejak</th><th>Durasi</th><th>Aksi</th></tr></thead><tbody id="blockedIPBody"></tbody></table>
+        </div>
+      </div>
+      <div class="pg-card">
+        <div class="pg-card__header"><div><div class="pg-card__title">Distribusi Tipe Serangan</div><div class="pg-card__sub">30 hari terakhir</div></div></div>
+        <div class="pg-card__body" id="attackTypeList"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="db-footer"><span>SecurityCenter &copy; 2025</span><span>Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></span><span class="db-footer__status"><span class="status-dot status-dot--live"></span>Semua sistem beroperasi normal</span></footer>
+</div>
+
+<!-- MODAL BLOCK IP -->
+<div class="modal-overlay" id="modalBlockIP">
+  <div class="modal">
+    <div class="modal__header"><h3>Blokir IP Address</h3><button class="modal__close" data-modal="modalBlockIP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal__body">
+      <div class="form-group"><label class="form-label">IP Address <span class="required">*</span></label><input type="text" class="form-input" placeholder="185.234.218.100" id="blockIpInput" /></div>
+      <div class="form-group"><label class="form-label">Alasan</label><select class="form-input" id="blockReason"><option>Brute Force</option><option>SQL Injection</option><option>Port Scanning</option><option>DDoS</option><option>Suspicious Activity</option></select></div>
+      <div class="form-group"><label class="form-label">Durasi</label><select class="form-input" id="blockDuration"><option>1 Jam</option><option>24 Jam</option><option>7 Hari</option><option>Permanen</option></select></div>
+    </div>
+    <div class="modal__footer"><button class="btn btn--ghost" data-modal="modalBlockIP">Batal</button><button class="btn btn--primary" id="confirmBlock">Blokir Sekarang</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+<script src="assets/js/sidebar.js"></script>
+<script src="assets/js/threats.js"></script>
+</body>
+</html>

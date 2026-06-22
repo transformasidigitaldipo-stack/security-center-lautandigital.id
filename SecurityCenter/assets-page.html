@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aset — SecurityCenter</title>
+  <!-- Credit: lautandigital.id -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="db-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__head">
+      <a href="index.html" class="sidebar__brand"><span class="brand-icon">&#9654;</span><span class="brand-name">Security<strong>Center</strong></span></a>
+      <button class="sidebar__close" id="sidebarClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sidebar__org">
+      <div class="org-avatar">PT</div>
+      <div class="org-info"><span class="org-name">PT Maju Digital</span><span class="org-plan">Professional Plan</span></div>
+      <button class="org-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <nav class="sidebar__nav">
+      <span class="nav-group-label">Utama</span>
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="threats.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        Ancaman<span class="nav-badge nav-badge--danger">47</span>
+      </a>
+      <a href="vulnerabilities.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>
+        Kerentanan<span class="nav-badge nav-badge--warning">12</span>
+      </a>
+      <a href="incidents.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Insiden
+      </a>
+      <a href="assets-page.html" class="nav-item nav-item--active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Aset
+      </a>
+      <span class="nav-group-label">Analitik</span>
+      <a href="siem.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        SIEM Logs
+      </a>
+      <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+        Laporan
+      </a>
+      <a href="compliance.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Kepatuhan
+      </a>
+      <span class="nav-group-label">Akun</span>
+      <a href="iam.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+        Identitas &amp; Akses
+      </a>
+      <a href="settings.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg>
+        Pengaturan
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="threat-level">
+        <div class="threat-level__header"><span>Tingkat Ancaman</span><span class="threat-level__badge threat-level__badge--medium">SEDANG</span></div>
+        <div class="threat-level__bar"><div class="threat-level__fill" style="width:58%"></div></div>
+        <span class="threat-level__note">58 / 100 — Perbarui kebijakan firewall</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="db-wrapper" id="dbWrapper">
+
+    <header class="db-topbar">
+      <div class="db-topbar__left">
+        <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="db-breadcrumb"><span>Dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span class="db-breadcrumb__current">Aset</span></div>
+      </div>
+      <div class="db-topbar__center"><div class="db-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari..." id="dbSearch" /><kbd>⌘K</kbd></div></div>
+      <div class="db-topbar__right">
+        <div class="db-time" id="dbTime"></div>
+        <button class="topbar-btn" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+        <div class="topbar-notif" id="notifBtn"><button class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>Notifikasi</span><button class="notif-markall">Tandai semua dibaca</button></div><div class="notif-list"><div class="notif-item notif-item--unread"><div class="notif-item__icon notif-item__icon--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="notif-item__body"><p>Brute force terdeteksi</p><span>2 menit lalu</span></div></div></div></div>
+        </div>
+        <div class="topbar-user" id="userMenuBtn"><div class="user-avatar">AR</div><div class="user-info"><span class="user-name">Andi Rizky</span><span class="user-role">Security Admin</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="user-dropdown" id="userDropdown"><a href="#">Profil Saya</a><a href="#">Pengaturan Akun</a><hr /><a href="index.html">Kembali ke Landing</a><a href="#" class="logout">Keluar</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="db-main">
+
+      <div class="db-page-header">
+        <div>
+          <h1 class="db-page-title">Inventaris Aset</h1>
+          <p class="db-page-subtitle">Kelola dan pantau semua aset infrastruktur TI Anda</p>
+        </div>
+        <div class="db-page-actions">
+          <button class="btn btn--outline btn--sm" id="exportAssetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn btn--primary btn--sm" id="addAssetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:15px;height:15px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Aset
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="pg-stats">
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statTotalAsset">0</div>
+            <div class="pg-stat-card__label">Total Aset</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statOnline">0</div>
+            <div class="pg-stat-card__label">Online</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0119 12.55M5 19a10.94 10.94 0 01-2.42-2.11M10.71 5.05A10 10 0 0122 12"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statOffline">0</div>
+            <div class="pg-stat-card__label">Offline</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statNeedPatch">0</div>
+            <div class="pg-stat-card__label">Perlu Patch</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSET TABLE -->
+      <div class="pg-table-card">
+        <div class="pg-table-header">
+          <div>
+            <div class="pg-table-header__title">Daftar Aset</div>
+            <div class="pg-table-header__sub" id="assetCount">Menampilkan 0 aset</div>
+          </div>
+          <div class="pg-search-bar">
+            <div class="pg-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" placeholder="Cari nama, IP, OS..." id="assetSearch" />
+            </div>
+            <div class="pg-filter-select">
+              <select id="filterAssetType">
+                <option value="">Semua Tipe</option>
+                <option value="Server">Server</option>
+                <option value="Endpoint">Endpoint</option>
+                <option value="Network">Network</option>
+                <option value="Database">Database</option>
+                <option value="API">API Gateway</option>
+              </select>
+            </div>
+            <div class="pg-filter-select">
+              <select id="filterAssetStatus">
+                <option value="">Semua Status</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+              </select>
+            </div>
+            <div class="pg-filter-select">
+              <select id="filterRisk">
+                <option value="">Semua Risk</option>
+                <option value="critical">Kritis</option>
+                <option value="high">Tinggi</option>
+                <option value="medium">Sedang</option>
+                <option value="low">Rendah</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Nama Aset</th>
+                <th>Tipe</th>
+                <th>IP Address</th>
+                <th>OS / Platform</th>
+                <th>Risk Score</th>
+                <th>Last Scan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="assetTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-pagination">
+          <span class="table-pagination__info" id="assetPaginationInfo"></span>
+          <div class="table-pagination__controls">
+            <button class="pg-btn" id="assetPgPrev" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span id="assetPgNumbers"></span>
+            <button class="pg-btn" id="assetPgNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="db-footer"><span>SecurityCenter &copy; 2025</span><span>Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></span><span class="db-footer__status"><span class="status-dot status-dot--live"></span>Semua sistem beroperasi normal</span></footer>
+  </div>
+
+  <!-- MODAL: TAMBAH ASET -->
+  <div class="modal-overlay" id="modalAddAsset">
+    <div class="modal" style="max-width:520px">
+      <div class="modal__header">
+        <h3>Tambah Aset Baru</h3>
+        <button class="modal__close" id="closeAddAsset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal__body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nama Aset <span class="required">*</span></label>
+            <input type="text" class="form-input" id="newAssetName" placeholder="Contoh: web-prod-01" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipe Aset <span class="required">*</span></label>
+            <select class="form-input" id="newAssetType">
+              <option>Server</option><option>Endpoint</option><option>Network</option><option>Database</option><option>API Gateway</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">IP Address <span class="required">*</span></label>
+            <input type="text" class="form-input" id="newAssetIP" placeholder="192.168.1.100" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">OS / Platform</label>
+            <input type="text" class="form-input" id="newAssetOS" placeholder="Ubuntu 22.04 LTS" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deskripsi</label>
+          <textarea class="form-input" id="newAssetDesc" placeholder="Deskripsi singkat aset..." rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Environment</label>
+          <select class="form-input" id="newAssetEnv">
+            <option>Production</option><option>Staging</option><option>Development</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="cancelAddAsset">Batal</button>
+        <button class="btn btn--primary" id="confirmAddAsset">Tambah Aset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/assets-page.js"></script>
+</body>
+</html>

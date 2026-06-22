@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan — SecurityCenter</title>
+  <!-- Credit: lautandigital.id -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <style>
+    /* Settings tab navigation */
+    .settings-tabs { display:flex; gap:4px; border-bottom:1px solid var(--color-border); padding:0 24px; }
+    .settings-tab { padding:12px 18px; font-size:0.85rem; font-weight:600; color:var(--color-text-muted); border-bottom:2px solid transparent; transition:var(--transition); cursor:pointer; }
+    .settings-tab--active { color:var(--color-primary); border-bottom-color:var(--color-primary); }
+    .settings-tab:hover { color:var(--color-text); }
+
+    .settings-panel { display:none; padding:28px 24px; }
+    .settings-panel--active { display:block; }
+
+    .settings-section { max-width:680px; }
+    .settings-section + .settings-section { margin-top:32px; padding-top:32px; border-top:1px solid var(--color-border); }
+    .settings-section__title { font-size:0.95rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .settings-section__desc  { font-size:0.78rem; color:var(--color-text-muted); margin-bottom:20px; }
+
+    /* Toggle switch */
+    .toggle-switch { position:relative; width:44px; height:24px; flex-shrink:0; }
+    .toggle-switch input { opacity:0; width:0; height:0; }
+    .toggle-track {
+      position:absolute; inset:0; background:var(--color-bg-elevated);
+      border:1px solid var(--color-border); border-radius:var(--radius-full);
+      cursor:pointer; transition:var(--transition);
+    }
+    .toggle-track::before {
+      content:''; position:absolute; width:16px; height:16px;
+      border-radius:50%; background:#fff; top:3px; left:3px; transition:var(--transition);
+    }
+    .toggle-switch input:checked + .toggle-track { background:var(--color-primary); border-color:var(--color-primary); }
+    .toggle-switch input:checked + .toggle-track::before { transform:translateX(20px); }
+
+    /* Danger zone */
+    .danger-zone { border:1px solid rgba(239,68,68,0.3); border-radius:var(--radius-lg); padding:24px; background:rgba(239,68,68,0.04); }
+    .danger-zone__title { font-size:0.95rem; font-weight:700; color:var(--color-danger); margin-bottom:6px; }
+    .danger-zone__desc  { font-size:0.82rem; color:var(--color-text-muted); margin-bottom:20px; }
+    .danger-action { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(239,68,68,0.12); }
+    .danger-action:last-child { border-bottom:none; }
+    .danger-action__label { font-size:0.88rem; font-weight:600; color:var(--color-text); }
+    .danger-action__desc  { font-size:0.75rem; color:var(--color-text-muted); margin-top:2px; }
+  </style>
+</head>
+<body class="db-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__head">
+      <a href="index.html" class="sidebar__brand"><span class="brand-icon">&#9654;</span><span class="brand-name">Security<strong>Center</strong></span></a>
+      <button class="sidebar__close" id="sidebarClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sidebar__org">
+      <div class="org-avatar">PT</div>
+      <div class="org-info"><span class="org-name">PT Maju Digital</span><span class="org-plan">Professional Plan</span></div>
+      <button class="org-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <nav class="sidebar__nav">
+      <span class="nav-group-label">Utama</span>
+      <a href="dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+      <a href="threats.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>Ancaman<span class="nav-badge nav-badge--danger">47</span></a>
+      <a href="vulnerabilities.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/></svg>Kerentanan<span class="nav-badge nav-badge--warning">12</span></a>
+      <a href="incidents.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Insiden</a>
+      <a href="assets-page.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>Aset</a>
+      <span class="nav-group-label">Analitik</span>
+      <a href="siem.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>SIEM Logs</a>
+      <a href="reports.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>Laporan</a>
+      <a href="compliance.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Kepatuhan</a>
+      <span class="nav-group-label">Akun</span>
+      <a href="iam.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>Identitas &amp; Akses</a>
+      <a href="settings.html" class="nav-item nav-item--active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Pengaturan</a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="threat-level">
+        <div class="threat-level__header"><span>Tingkat Ancaman</span><span class="threat-level__badge threat-level__badge--medium">SEDANG</span></div>
+        <div class="threat-level__bar"><div class="threat-level__fill" style="width:58%"></div></div>
+        <span class="threat-level__note">58 / 100 — Perbarui kebijakan firewall</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="db-wrapper" id="dbWrapper">
+
+    <header class="db-topbar">
+      <div class="db-topbar__left">
+        <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="db-breadcrumb"><span>Dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span class="db-breadcrumb__current">Pengaturan</span></div>
+      </div>
+      <div class="db-topbar__center"><div class="db-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari..." id="dbSearch" /><kbd>⌘K</kbd></div></div>
+      <div class="db-topbar__right">
+        <div class="db-time" id="dbTime"></div>
+        <button class="topbar-btn" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+        <div class="topbar-notif" id="notifBtn"><button class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>Notifikasi</span><button class="notif-markall">Tandai semua dibaca</button></div><div class="notif-list"><div class="notif-item notif-item--unread"><div class="notif-item__icon notif-item__icon--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="notif-item__body"><p>Brute force terdeteksi</p><span>2 menit lalu</span></div></div></div></div>
+        </div>
+        <div class="topbar-user" id="userMenuBtn"><div class="user-avatar">AR</div><div class="user-info"><span class="user-name">Andi Rizky</span><span class="user-role">Security Admin</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="user-dropdown" id="userDropdown"><a href="#">Profil Saya</a><a href="#">Pengaturan Akun</a><hr /><a href="index.html">Kembali ke Landing</a><a href="#" class="logout">Keluar</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="db-main">
+
+      <div class="db-page-header">
+        <div>
+          <h1 class="db-page-title">Pengaturan</h1>
+          <p class="db-page-subtitle">Konfigurasi platform, notifikasi, API, dan integrasi</p>
+        </div>
+      </div>
+
+      <!-- SETTINGS CARD WITH TABS -->
+      <div class="pg-card" style="overflow:visible">
+
+        <!-- Tab Navigation -->
+        <div class="settings-tabs">
+          <div class="settings-tab settings-tab--active" data-tab="umum">Umum</div>
+          <div class="settings-tab" data-tab="notifikasi">Notifikasi</div>
+          <div class="settings-tab" data-tab="apikeys">API Keys</div>
+          <div class="settings-tab" data-tab="integrasi">Integrasi</div>
+          <div class="settings-tab" data-tab="bahaya" style="color:var(--color-danger)">Bahaya</div>
+        </div>
+
+        <!-- TAB: UMUM -->
+        <div class="settings-panel settings-panel--active" id="tab-umum">
+          <div class="settings-section">
+            <div class="settings-section__title">Informasi Organisasi</div>
+            <div class="settings-section__desc">Detail dasar organisasi yang tampil di seluruh platform</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nama Organisasi</label>
+                <input type="text" class="form-input" id="orgName" value="PT Maju Digital" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Website</label>
+                <input type="text" class="form-input" id="orgWebsite" value="https://majudigital.co.id" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Deskripsi</label>
+              <textarea class="form-input" id="orgDesc" rows="2">Perusahaan teknologi digital terkemuka di Indonesia</textarea>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section__title">Preferensi Regional</div>
+            <div class="settings-section__desc">Pengaturan zona waktu dan bahasa tampilan</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Timezone</label>
+                <select class="form-input" id="timezone">
+                  <option selected>Asia/Jakarta (WIB, UTC+7)</option>
+                  <option>Asia/Makassar (WITA, UTC+8)</option>
+                  <option>Asia/Jayapura (WIT, UTC+9)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bahasa Antarmuka</label>
+                <select class="form-input" id="language">
+                  <option selected>Bahasa Indonesia</option>
+                  <option>English</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Format Tanggal</label>
+                <select class="form-input" id="dateFormat">
+                  <option selected>DD/MM/YYYY</option>
+                  <option>MM/DD/YYYY</option>
+                  <option>YYYY-MM-DD</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tema</label>
+                <select class="form-input" id="theme">
+                  <option selected>Dark (Default)</option>
+                  <option>Light</option>
+                  <option>Auto (OS Setting)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px">
+            <button class="btn btn--primary" id="saveGeneralBtn">Simpan Pengaturan</button>
+            <button class="btn btn--ghost" style="margin-left:10px" id="cancelGeneralBtn">Batal</button>
+          </div>
+        </div>
+
+        <!-- TAB: NOTIFIKASI -->
+        <div class="settings-panel" id="tab-notifikasi">
+          <div class="settings-section">
+            <div class="settings-section__title">Notifikasi Email</div>
+            <div class="settings-section__desc">Atur kapan sistem mengirimkan notifikasi via email</div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">Alert Ancaman Kritis</div>
+                <div class="form-toggle__desc">Terima email segera saat ancaman kritis terdeteksi</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleCriticalEmail" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">Daily Digest</div>
+                <div class="form-toggle__desc">Ringkasan harian aktivitas keamanan dikirim tiap pukul 08:00 WIB</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleDailyDigest" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">Weekly Report</div>
+                <div class="form-toggle__desc">Laporan mingguan komprehensif setiap Senin pagi</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleWeeklyReport" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">Vulnerability Scan Selesai</div>
+                <div class="form-toggle__desc">Notifikasi saat vulnerability scan selesai dijalankan</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleScanDone" /><span class="toggle-track"></span></label>
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section__title">Notifikasi Slack</div>
+            <div class="settings-section__desc">Kirimkan alert ke channel Slack organisasi</div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">Slack Webhook Aktif</div>
+                <div class="form-toggle__desc">Aktifkan notifikasi real-time ke channel #security-alerts</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleSlack" checked /><span class="toggle-track"></span></label>
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Webhook URL</label>
+              <input type="text" class="form-input" id="slackWebhook" value="https://hooks.slack.com/services/T0xxxxx/B0xxxxx/xxxxxxxxxxxxxxx" />
+            </div>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section__title">SMS Alert</div>
+            <div class="settings-section__desc">Notifikasi SMS untuk insiden kritis</div>
+            <div class="form-toggle">
+              <div class="form-toggle__info">
+                <div class="form-toggle__label">SMS Alert Insiden Kritis</div>
+                <div class="form-toggle__desc">Kirim SMS ke nomor terdaftar saat insiden kritis terjadi</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="toggleSMS" /><span class="toggle-track"></span></label>
+            </div>
+            <div class="form-group" style="margin-top:12px">
+              <label class="form-label">Nomor HP (format: +62xxx)</label>
+              <input type="text" class="form-input" id="smsPhone" placeholder="+6281234567890" />
+            </div>
+          </div>
+          <div style="margin-top:24px">
+            <button class="btn btn--primary" id="saveNotifBtn">Simpan Pengaturan Notifikasi</button>
+          </div>
+        </div>
+
+        <!-- TAB: API KEYS -->
+        <div class="settings-panel" id="tab-apikeys">
+          <div class="settings-section">
+            <div class="settings-section__title">API Keys</div>
+            <div class="settings-section__desc">Kelola kunci API untuk mengakses SecurityCenter API. Jaga kerahasiaan kunci ini.</div>
+            <div id="apiKeysList" style="margin-bottom:20px;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:4px 16px;background:var(--color-bg-elevated)"></div>
+            <button class="btn btn--outline btn--sm" id="createApiKeyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Buat API Key Baru
+            </button>
+          </div>
+          <div class="settings-section">
+            <div class="settings-section__title">Webhook Endpoints</div>
+            <div class="settings-section__desc">Endpoint untuk menerima event dari SecurityCenter</div>
+            <div class="form-group">
+              <label class="form-label">Endpoint URL</label>
+              <input type="text" class="form-input" id="webhookUrl" placeholder="https://yourapp.com/webhook/security" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Secret Key</label>
+              <div style="display:flex;gap:8px">
+                <input type="password" class="form-input" id="webhookSecret" value="whsec_x8j2kd9s..." />
+                <button class="btn btn--ghost btn--sm" id="showWebhookSecret" style="white-space:nowrap">Tampilkan</button>
+              </div>
+            </div>
+            <button class="btn btn--outline btn--sm" id="testWebhookBtn">Uji Webhook</button>
+          </div>
+        </div>
+
+        <!-- TAB: INTEGRASI -->
+        <div class="settings-panel" id="tab-integrasi">
+          <div class="settings-section" style="max-width:100%">
+            <div class="settings-section__title">Integrasi Platform</div>
+            <div class="settings-section__desc">Hubungkan SecurityCenter dengan alat dan layanan yang Anda gunakan</div>
+            <div class="integration-grid" id="integrationGrid" style="padding:0"></div>
+          </div>
+        </div>
+
+        <!-- TAB: BAHAYA -->
+        <div class="settings-panel" id="tab-bahaya">
+          <div class="settings-section">
+            <div class="settings-section__title" style="color:var(--color-danger)">Zona Bahaya</div>
+            <div class="settings-section__desc">Tindakan berikut tidak dapat dibatalkan. Harap baca dengan teliti sebelum melanjutkan.</div>
+            <div class="danger-zone">
+              <div class="danger-zone__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Peringatan
+              </div>
+              <div class="danger-zone__desc">Tindakan di bawah ini bersifat permanen dan tidak dapat dikembalikan.</div>
+              <div class="danger-action">
+                <div>
+                  <div class="danger-action__label">Reset Konfigurasi</div>
+                  <div class="danger-action__desc">Kembalikan semua pengaturan ke nilai default. Data tidak akan hilang.</div>
+                </div>
+                <button class="btn btn--outline btn--sm" id="resetConfigBtn" style="color:var(--color-warning);border-color:rgba(245,158,11,0.3);white-space:nowrap">Reset Konfigurasi</button>
+              </div>
+              <div class="danger-action">
+                <div>
+                  <div class="danger-action__label">Hapus Semua Data Log</div>
+                  <div class="danger-action__desc">Hapus seluruh riwayat log dan event keamanan. Tidak dapat dipulihkan.</div>
+                </div>
+                <button class="btn btn--outline btn--sm" id="deleteLogsBtn" style="color:var(--color-danger);border-color:rgba(239,68,68,0.3);white-space:nowrap">Hapus Log</button>
+              </div>
+              <div class="danger-action">
+                <div>
+                  <div class="danger-action__label">Nonaktifkan Akun</div>
+                  <div class="danger-action__desc">Nonaktifkan akun organisasi ini. Semua pengguna akan kehilangan akses.</div>
+                </div>
+                <button class="btn btn--outline btn--sm" id="deactivateAccountBtn" style="color:var(--color-danger);border-color:rgba(239,68,68,0.3);white-space:nowrap">Nonaktifkan</button>
+              </div>
+              <div class="danger-action">
+                <div>
+                  <div class="danger-action__label">Hapus Akun Permanen</div>
+                  <div class="danger-action__desc">Hapus akun dan semua data terkait secara permanen. TIDAK DAPAT DIPULIHKAN.</div>
+                </div>
+                <button class="btn btn--sm" id="deleteAccountBtn" style="background:var(--color-danger);color:#fff;white-space:nowrap">Hapus Akun</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /pg-card -->
+
+    </main>
+
+    <footer class="db-footer"><span>SecurityCenter &copy; 2025</span><span>Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></span><span class="db-footer__status"><span class="status-dot status-dot--live"></span>Semua sistem beroperasi normal</span></footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerentanan — SecurityCenter</title>
+  <!-- Credit: lautandigital.id -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="db-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__head">
+      <a href="index.html" class="sidebar__brand"><span class="brand-icon">&#9654;</span><span class="brand-name">Security<strong>Center</strong></span></a>
+      <button class="sidebar__close" id="sidebarClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sidebar__org">
+      <div class="org-avatar">PT</div>
+      <div class="org-info"><span class="org-name">PT Maju Digital</span><span class="org-plan">Professional Plan</span></div>
+      <button class="org-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <nav class="sidebar__nav">
+      <span class="nav-group-label">Utama</span>
+      <a href="dashboard.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </a>
+      <a href="threats.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Ancaman<span class="nav-badge nav-badge--danger">47</span>
+      </a>
+      <a href="vulnerabilities.html" class="nav-item nav-item--active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Kerentanan<span class="nav-badge nav-badge--warning">12</span>
+      </a>
+      <a href="incidents.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Insiden
+      </a>
+      <a href="assets-page.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Aset
+      </a>
+      <span class="nav-group-label">Analitik</span>
+      <a href="siem.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        SIEM Logs
+      </a>
+      <a href="reports.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Laporan
+      </a>
+      <a href="compliance.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Kepatuhan
+      </a>
+      <span class="nav-group-label">Akun</span>
+      <a href="iam.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+        Identitas &amp; Akses
+      </a>
+      <a href="settings.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Pengaturan
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="threat-level">
+        <div class="threat-level__header"><span>Tingkat Ancaman</span><span class="threat-level__badge threat-level__badge--medium">SEDANG</span></div>
+        <div class="threat-level__bar"><div class="threat-level__fill" style="width:58%"></div></div>
+        <span class="threat-level__note">58 / 100 — Perbarui kebijakan firewall</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="db-wrapper" id="dbWrapper">
+
+    <!-- TOPBAR -->
+    <header class="db-topbar">
+      <div class="db-topbar__left">
+        <button class="sidebar-toggle" id="sidebarToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="db-breadcrumb"><span>Dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span class="db-breadcrumb__current">Kerentanan</span></div>
+      </div>
+      <div class="db-topbar__center"><div class="db-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari..." id="dbSearch" /><kbd>⌘K</kbd></div></div>
+      <div class="db-topbar__right">
+        <div class="db-time" id="dbTime"></div>
+        <button class="topbar-btn" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+        <div class="topbar-notif" id="notifBtn"><button class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+          <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>Notifikasi</span><button class="notif-markall">Tandai semua dibaca</button></div><div class="notif-list"><div class="notif-item notif-item--unread"><div class="notif-item__icon notif-item__icon--danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div><div class="notif-item__body"><p>Brute force terdeteksi</p><span>2 menit lalu</span></div></div></div></div>
+        </div>
+        <div class="topbar-user" id="userMenuBtn"><div class="user-avatar">AR</div><div class="user-info"><span class="user-name">Andi Rizky</span><span class="user-role">Security Admin</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="user-dropdown" id="userDropdown"><a href="#">Profil Saya</a><a href="#">Pengaturan Akun</a><hr /><a href="index.html">Kembali ke Landing</a><a href="#" class="logout">Keluar</a></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="db-main">
+
+      <!-- PAGE HEADER -->
+      <div class="db-page-header">
+        <div>
+          <h1 class="db-page-title">Manajemen Kerentanan</h1>
+          <p class="db-page-subtitle">Pantau dan tangani CVE di seluruh infrastruktur — Pembaruan terakhir: <span id="lastUpdate">—</span></p>
+        </div>
+        <div class="db-page-actions">
+          <button class="btn btn--outline btn--sm" id="exportVulnBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn--primary btn--sm" id="startScanBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:15px;height:15px"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Jalankan Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="pg-stats" id="vulnStats">
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statTotal">0</div>
+            <div class="pg-stat-card__label">Total CVE</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statCritical">0</div>
+            <div class="pg-stat-card__label">Kritis</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statHigh">0</div>
+            <div class="pg-stat-card__label">Tinggi</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statMedium">0</div>
+            <div class="pg-stat-card__label">Sedang</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statLow">0</div>
+            <div class="pg-stat-card__label">Rendah</div>
+          </div>
+        </div>
+        <div class="pg-stat-card">
+          <div class="pg-stat-card__icon pg-stat-card__icon--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="pg-stat-card__body">
+            <div class="pg-stat-card__value" id="statLastScan">—</div>
+            <div class="pg-stat-card__label">Scan Terakhir</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN ROW: TABLE + SIDEBAR -->
+      <div class="pg-row">
+
+        <!-- CVE TABLE -->
+        <div class="pg-table-card">
+          <div class="pg-table-header">
+            <div>
+              <div class="pg-table-header__title">Daftar CVE</div>
+              <div class="pg-table-header__sub" id="cveCount">Menampilkan 0 kerentanan</div>
+            </div>
+            <div class="pg-search-bar">
+              <div class="pg-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" placeholder="Cari CVE ID, deskripsi..." id="cveSearch" />
+              </div>
+              <div class="pg-filter-select">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <select id="filterSeverity">
+                  <option value="">Semua Severity</option>
+                  <option value="critical">Kritis</option>
+                  <option value="high">Tinggi</option>
+                  <option value="medium">Sedang</option>
+                  <option value="low">Rendah</option>
+                </select>
+              </div>
+              <div class="pg-filter-select">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                <select id="filterStatus">
+                  <option value="">Semua Status</option>
+                  <option value="open">Open</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="patched">Patched</option>
+                </select>
+              </div>
+              <div class="pg-filter-select">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+                <select id="filterAsset">
+                  <option value="">Semua Aset</option>
+                  <option value="web-server">Web Server</option>
+                  <option value="db-server">DB Server</option>
+                  <option value="api-gateway">API Gateway</option>
+                  <option value="endpoint">Endpoint</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>CVE ID</th>
+                  <th>Severity</th>
+                  <th>CVSS Score</th>
+                  <th>Aset Terdampak</th>
+                  <th>Status</th>
+                  <th>Umur</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="cveTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span class="table-pagination__info" id="cvePaginationInfo"></span>
+            <div class="table-pagination__controls">
+              <button class="pg-btn" id="cvePgPrev" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <span id="cvePgNumbers"></span>
+              <button class="pg-btn" id="cvePgNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR PANEL -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+
+          <!-- Severity Progress -->
+          <div class="pg-card">
+            <div class="pg-card__header">
+              <div class="pg-card__title">Distribusi Severity</div>
+            </div>
+            <div class="pg-card__body" id="severityBars"></div>
+          </div>
+
+          <!-- Scan Schedule -->
+          <div class="pg-card">
+            <div class="pg-card__header">
+              <div class="pg-card__title">Jadwal Scan</div>
+            </div>
+            <div class="pg-card__body">
+              <div style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:10px;">Scan berikutnya:</div>
+              <div style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:4px;">Selasa, 24 Jun 2025</div>
+              <div style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:14px;">Pukul 03:00 WIB — Full Vulnerability Scan</div>
+              <button class="btn btn--primary btn--sm" style="width:100%" id="scheduleScanBtn">Jadwalkan Ulang</button>
+            </div>
+          </div>
+
+          <!-- Scan History -->
+          <div class="pg-card">
+            <div class="pg-card__header">
+              <div class="pg-card__title">Riwayat Scan</div>
+            </div>
+            <div class="pg-card__body" style="padding:0">
+              <div id="scanHistory"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="db-footer"><span>SecurityCenter &copy; 2025</span><span>Dibuat oleh <a href="https://lautandigital.id" target="_blank" rel="noopener">lautandigital.id</a></span><span class="db-footer__status"><span class="status-dot status-dot--live"></span>Semua sistem beroperasi normal</span></footer>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/vulnerabilities.js"></script>
+</body>
+</html>
